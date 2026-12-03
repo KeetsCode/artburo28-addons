@@ -7,14 +7,14 @@
   <meta name="author" content="KeetsCode">
   <title>Дополнения к сайту ArtBuro28 | KeetsCode</title>
   <link rel="icon" href="assets/kids-code.png" type="image/png">
-  <link rel="stylesheet" href="deck.css?v=2">
+  <link rel="stylesheet" href="deck.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell header-content">
       <a class="wordmark" href="#main">KeetsCode</a>
-      <nav aria-label="Основная навигация"><a href="#development">Функции</a><a class="button top-cta" href="#brief">Собрать бриф</a></nav>
+      <nav aria-label="Основная навигация"><a href="#materials">Функции</a><a class="button top-cta" href="#brief">Что добавим?</a></nav>
     </div>
   </header>
   <main class="shell" id="main">
@@ -26,17 +26,9 @@
         <a class="button primary" href="#materials">Попробовать подбор отделки</a>
       </div>
     </section>
-    <nav class="feature-nav" id="development" aria-label="Каталог функций">
-        <a href="#materials">Подбор отделки</a>
-        <a href="#calculator">Расчёт бюджета</a>
-        <a href="#plan">Интерактивная планировка</a>
-        <a href="#portfolio">Портфолио с фильтрами</a>
-        <a href="#constructor">Расстановка мебели</a>
-    </nav>
     <section class="module" id="materials" aria-labelledby="materials-title">
       <header class="module-head">
         <div><h2 id="materials-title">Подбор отделки</h2><p>Клиент примеряет сочетания стен, пола и фасадов на одном интерьере. Палитру можно скачать и показать дизайнеру.</p></div>
-        <a class="module-action" href="#brief" data-add="materials">Добавить в бриф</a>
       </header>
       <div class="workbench">
         <div class="visual room-visual">
@@ -64,7 +56,6 @@
         <section class="module" id="calculator" aria-labelledby="calculator-title">
       <header class="module-head">
         <div><h2 id="calculator-title">Расчёт бюджета</h2><p>Клиент видит предварительный бюджет до звонка. В рабочей версии можно использовать ваши тарифы на дизайн и ремонт.</p></div>
-        <a class="module-action" href="#brief" data-add="calculator">Добавить в бриф</a>
       </header>
       <div class="calculator-grid">
         <div class="calculator-controls">
@@ -87,7 +78,6 @@
         <section class="module" id="plan" aria-labelledby="plan-title">
       <header class="module-head">
         <div><h2 id="plan-title">Интерактивная планировка</h2><p>Покажите на одном плане, что меняется после перепланировки. Клиент увидит площадь каждой комнаты, а дизайнер сможет обсудить конкретный вариант.</p></div>
-        <a class="module-action" href="#brief" data-add="plan">Добавить в бриф</a>
       </header>
       <div class="workbench">
         <div class="visual plan-visual">
@@ -115,11 +105,10 @@
         <section class="module" id="portfolio" aria-labelledby="portfolio-title">
       <header class="module-head">
         <div><h2 id="portfolio-title">Портфолио с фильтрами</h2><p>Из существующей галереи можно быстро выбрать кухни, гостиные и санузлы. Клиент открывает детали проекта прямо на странице.</p></div>
-        <a class="module-action" href="#brief" data-add="portfolio">Добавить в бриф</a>
       </header>
       <div class="workbench portfolio-workbench">
         <figure class="visual portfolio-visual">
-          <button class="image-button" id="open-project" type="button" aria-haspopup="dialog" aria-label="Увеличить пример проекта"><img id="portfolio-image" src="assets/images/apartment-living-room.webp" alt="Гостиная в квартире из галереи ArtBuro28" width="2400" height="1350" loading="lazy"></button>
+          <button class="image-button" id="open-project" type="button" aria-haspopup="dialog" aria-label="Увеличить пример проекта"><img id="portfolio-image" src="assets/images/studio-apartment.webp" alt="Светлая гостиная с кухней в квартире-студии" width="1600" height="1068" loading="lazy"></button>
         </figure>
         <dialog id="project-dialog" aria-labelledby="project-dialog-title"><div class="dialog-head"><h3 id="project-dialog-title">Пример проекта</h3><form method="dialog"><button class="button" type="submit">Закрыть</button></form></div><img id="project-full" alt=""></dialog>
         <div class="work-controls portfolio-controls">
@@ -140,7 +129,6 @@
         <section class="module" id="constructor" aria-labelledby="constructor-title">
       <header class="module-head">
         <div><h2 id="constructor-title">Расстановка мебели</h2><p>Клиент может сравнить две расстановки и понять, хватит ли места для углового дивана или выбранного стола.</p></div>
-        <a class="module-action" href="#brief" data-add="constructor">Добавить в бриф</a>
       </header>
       <div class="workbench">
         <div class="visual room-visual">
@@ -163,35 +151,11 @@
         </div>
       </div>
     </section>
-    <section class="brief" id="brief" aria-labelledby="brief-title">
-      <div>
-        <h2 id="brief-title" tabindex="-1">Что добавим на ваш сайт?</h2>
-        <p>Отметьте понравившиеся дополнения и скачайте список, чтобы обсудить внедрение и смету.</p>
-      </div>
-      <form id="purchase-brief">
-        <button class="button package-button" id="select-starter" type="button">Выбрать палитру и расчёт</button>
-        <fieldset>
-          <legend>Функции для внедрения</legend>
-          <div class="brief-options">
-            <label><input type="checkbox" name="feature" value="materials"><span>Подбор отделки</span></label>
-            <label><input type="checkbox" name="feature" value="plan"><span>Интерактивная планировка</span></label>
-            <label><input type="checkbox" name="feature" value="constructor"><span>Расстановка мебели</span></label>
-            <label><input type="checkbox" name="feature" value="calculator"><span>Расчёт бюджета</span></label>
-            <label><input type="checkbox" name="feature" value="portfolio"><span>Портфолио с фильтрами</span></label>
-          </div>
-        </fieldset>
-        <label class="block-label" for="brief-notes">Что важно учесть?</label>
-        <textarea id="brief-notes" maxlength="800" rows="3" placeholder="Например, использовать наши ставки в расчёте бюджета"></textarea>
-        <div class="brief-actions">
-          <button class="button primary" type="submit">Скачать бриф на внедрение</button>
-          <button class="button" type="button" id="copy-brief">Скопировать текст</button>
-        </div>
-        <p id="brief-status" role="status"></p>
-        <textarea id="brief-copy-fallback" aria-label="Готовый текст брифа" readonly hidden></textarea>
-      </form>
+    <section class="closing-question" id="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">Что добавим на ваш сайт?</h2>
     </section>
   </main>
-  <footer class="shell site-footer"><a href="#main">KeetsCode</a><a href="#development">К списку функций</a></footer>
-  <script src="prototypes.js?v=2"></script>
+  <footer class="shell site-footer"><a href="#main">KeetsCode</a><a href="#materials">К функциям</a></footer>
+  <script src="prototypes.js?v=3"></script>
 </body>
 </html>

@@ -353,7 +353,7 @@
   calculate();
 
   const portfolio = [
-    { id: "lounge", kind: "living", title: "Гостиная в квартире", image: "apartment-living-room", detail: "Зона отдыха и столовая в одном интерьере." },
+    { id: "lounge", kind: "living", title: "Гостиная в квартире-студии", image: "studio-apartment", detail: "Зона отдыха, компактная кухня и обеденная стойка в одном пространстве." },
     { id: "kitchen", kind: "kitchen", title: "Компактная кухня", image: "compact-kitchen", detail: "Двухрядная планировка с белыми фасадами и деревянными столешницами." },
     { id: "bathroom", kind: "bathroom", title: "Компактный санузел", image: "compact-bathroom", detail: "Стеклянная перегородка отделяет душевую и сохраняет свет." },
   ];
@@ -402,12 +402,6 @@
     document.body.append(link);
     link.click();
     link.remove();
-    if (url.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function saveText(text, name) {
-    const file = new Blob(["\uFEFF", text], { type: "text/plain;charset=utf-8" });
-    download(URL.createObjectURL(file), name);
   }
 
   const palette = get("palette-controls");
@@ -493,67 +487,4 @@
     dialog.showModal();
   });
 
-  const brief = get("purchase-brief");
-  const choices = all('input[name="feature"]', brief);
-  const addLinks = all("[data-add]");
-  const status = get("brief-status");
-  const fallback = get("brief-copy-fallback");
-
-  function updateBrief() {
-    const selected = new Set(choices.filter((input) => input.checked).map((input) => input.value));
-    addLinks.forEach((link) => {
-      const added = selected.has(link.dataset.add);
-      link.dataset.added = String(added);
-      link.textContent = added ? "В брифе" : "Добавить в бриф";
-    });
-    fallback.hidden = true;
-    status.textContent = selected.size ? "Выбрано функций: " + selected.size + "." : "";
-  }
-
-  addLinks.forEach((link) => link.addEventListener("click", () => {
-    choices.find((input) => input.value === link.dataset.add).checked = true;
-    updateBrief();
-  }));
-  get("select-starter").addEventListener("click", () => {
-    for (const choice of choices) {
-      if (["materials", "calculator"].includes(choice.value)) choice.checked = true;
-    }
-    updateBrief();
-  });
-  brief.addEventListener("change", updateBrief);
-
-  function purchaseText() {
-    const selected = choices.filter((input) => input.checked);
-    if (!selected.length) {
-      status.textContent = "Выберите хотя бы одну функцию.";
-      choices[0].focus();
-      return "";
-    }
-    const lines = selected.map((input) => "• " + one("span", input.closest("label")).textContent);
-    const notes = get("brief-notes").value.trim();
-    return ["ArtBuro28 · Дополнения к сайту", "", ...lines, ...(notes ? ["", "Что важно учесть", notes] : [])].join("\n");
-  }
-
-  brief.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const text = purchaseText();
-    if (!text) return;
-    saveText(text, "artburo28-brif-na-vnedrenie.txt");
-    status.textContent = "Бриф готов к скачиванию.";
-  });
-
-  get("copy-brief").addEventListener("click", async () => {
-    const text = purchaseText();
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "Бриф скопирован.";
-    } catch {
-      fallback.hidden = false;
-      fallback.value = text;
-      fallback.focus();
-      fallback.select();
-      status.textContent = "Текст выделен. Скопируйте его.";
-    }
-  });
 })();
