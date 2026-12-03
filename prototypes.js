@@ -3,7 +3,6 @@
 
   const get = (id) => document.getElementById(id);
   const format = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const setSelected = (container, attribute, value) => {
     for (const button of container.querySelectorAll("button[" + attribute + "]")) {
       button.setAttribute("aria-pressed", String(button.getAttribute(attribute) === value));
@@ -344,7 +343,6 @@
     expression.textContent = valid
       ? format.format(quantity) + " м² × " + format.format(input) + " ₽ за м²" + (reserve.checked ? " + " + format.format(base / 10) + " ₽ резерва" : "")
       : "Укажите целую ставку больше нуля.";
-    document.querySelector('[data-attach="estimate"]').hidden = !valid;
   }
 
   estimateService.addEventListener("change", () => {
@@ -388,63 +386,6 @@
   }
   filterPortfolio("all");
 
-  const editor = get("editor-form");
-  const editorTitle = get("editor-title");
-  const editorDescription = get("editor-description");
-  const editorStatus = get("editor-status");
-  function updatePreview(title, description) {
-    get("preview-title").textContent = title;
-    get("preview-description").textContent = description;
-  }
-  editor.addEventListener("submit", (event) => {
-    event.preventDefault();
-    for (const input of [editorTitle, editorDescription]) {
-      input.setCustomValidity(input.value.trim() ? "" : "Введите текст.");
-    }
-    if (!editor.reportValidity()) return;
-    updatePreview(editorTitle.value.trim(), editorDescription.value.trim());
-    editorStatus.textContent = "Текст обновлён.";
-  });
-  editor.addEventListener("input", (event) => {
-    event.target.setCustomValidity("");
-    editorStatus.textContent = "";
-  });
-  editor.addEventListener("reset", () => {
-    editorTitle.setCustomValidity("");
-    editorDescription.setCustomValidity("");
-    updatePreview(editorTitle.defaultValue, editorDescription.defaultValue);
-    editorStatus.textContent = "Исходный текст восстановлен.";
-  });
-
-  const crmButton = get("crm-run");
-  const crmStages = [...get("crm-pipeline").children];
-  const crmService = get("crm-service");
-  const crmStatus = get("crm-status");
-  function pipelineAt(active, message) {
-    crmStages.forEach((stage, index) => {
-      stage.dataset.state = index < active ? "done" : index === active ? "active" : "waiting";
-    });
-    crmStatus.textContent = message;
-  }
-  crmButton.addEventListener("click", async () => {
-    crmButton.disabled = true;
-    crmService.disabled = true;
-    const selectedService = crmService.value;
-    const messages = [
-      "На сайте выбрали услугу «" + selectedService + "».",
-      "В тестовой карточке: " + selectedService + ", " + get("area-number").textContent + ".",
-      "Менеджер получил тестовую заявку: " + selectedService + ", " + get("area-number").textContent + ".",
-    ];
-    if (!reduced.matches) {
-      for (const active of [0, 1]) {
-        pipelineAt(active, messages[active]);
-        await new Promise((resolve) => setTimeout(resolve, 540));
-      }
-    }
-    pipelineAt(3, messages[2]);
-    crmButton.disabled = false;
-    crmService.disabled = false;
-  });
 })();
 
 (() => {
@@ -477,8 +418,6 @@
     name: one(".swatch-name", field).textContent,
     color: one('button[aria-pressed="true"]', field).style.getPropertyValue("--swatch"),
   }));
-  let paletteUsed = false;
-  let estimateUsed = false;
   preset.addEventListener("change", () => {
     const selections = preset.value.split(",");
     materialGroups.forEach((field, index) => one('[data-swatch="' + selections[index] + '"]', field).click());
@@ -487,8 +426,6 @@
     if (!event.target.closest("[data-swatch]")) return;
     const selection = materialGroups.map((field) => one('button[aria-pressed="true"]', field).dataset.swatch).join(",");
     preset.value = [...preset.options].some((option) => option.value === selection) ? selection : "custom";
-    paletteUsed = true;
-    showAttachments();
   });
 
   get("save-palette").addEventListener("click", () => {
@@ -556,102 +493,6 @@
     dialog.showModal();
   });
 
-  const editor = get("editor-form");
-  const title = get("editor-title");
-  const description = get("editor-description");
-  const editorStatus = get("editor-status");
-  const draftKey = "artburo28-demo-content-v1";
-
-  function showDraft() {
-    get("preview-title").textContent = title.value.trim() || "Заголовок страницы";
-    get("preview-description").textContent = description.value.trim() || "Описание услуги";
-  }
-
-  try {
-    const draft = JSON.parse(localStorage.getItem(draftKey));
-    if (draft && typeof draft.title === "string" && typeof draft.description === "string") {
-      title.value = draft.title;
-      description.value = draft.description;
-      showDraft();
-    }
-  } catch {}
-
-  editor.addEventListener("input", showDraft);
-  editor.addEventListener("submit", () => {
-    if (!editor.checkValidity()) return;
-    try {
-      localStorage.setItem(draftKey, JSON.stringify({ title: title.value.trim(), description: description.value.trim() }));
-      editorStatus.textContent = "Черновик сохранён в этом браузере.";
-    } catch {
-      editorStatus.textContent = "Браузер не сохранил черновик. Изменения видны в предпросмотре.";
-    }
-  });
-  editor.addEventListener("reset", () => {
-    try { localStorage.removeItem(draftKey); }
-    catch { editorStatus.textContent = "Хранилище браузера недоступно."; }
-  });
-
-  const quiz = get("project-quiz");
-  const quizAttach = get("quiz-attach");
-  const attached = get("quiz-attached");
-  const saveQuiz = get("save-quiz");
-  let quizText = "";
-
-  function attachmentNames() {
-    return [
-      paletteUsed ? "палитра" : "",
-      estimateUsed && get("estimate-output").textContent ? "ориентир по бюджету" : "",
-    ].filter(Boolean);
-  }
-
-  function showAttachments() {
-    const names = attachmentNames();
-    attached.textContent = quizAttach.checked && names.length
-      ? "Будут приложены: " + names.join(", ") + "."
-      : "";
-  }
-
-  get("calculator").addEventListener("input", () => {
-    estimateUsed = true;
-    showAttachments();
-  });
-  get("estimate-service").addEventListener("change", () => {
-    estimateUsed = true;
-    showAttachments();
-  });
-  all("[data-attach]").forEach((link) => link.addEventListener("click", () => {
-    if (link.dataset.attach === "palette") paletteUsed = true;
-    if (link.dataset.attach === "estimate") estimateUsed = true;
-    quizAttach.checked = true;
-    showAttachments();
-  }));
-  quiz.addEventListener("change", () => {
-    showAttachments();
-    saveQuiz.hidden = true;
-    if (quizText) get("quiz-details").textContent = "Чтобы обновить бриф, сформируйте его снова.";
-  });
-  quiz.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const service = get("quiz-service").value;
-    const space = get("quiz-space").value;
-    const timing = get("quiz-time").value;
-    const extras = [];
-    if (quizAttach.checked && paletteUsed) {
-      extras.push("Отделка: " + zipPalette().map(({ surface, name }) => surface.toLowerCase() + " — " + name.toLowerCase()).join(", ") + ".");
-    }
-    const amount = get("estimate-output").textContent;
-    if (quizAttach.checked && estimateUsed && amount) {
-      extras.push("Демонстрационный расчёт: " + amount + " (" + get("estimate-expression").textContent + ").");
-    }
-    get("quiz-result-title").textContent = service;
-    get("quiz-copy").textContent = "Объект: " + space + ". Начало: " + timing.toLowerCase() + ".";
-    get("quiz-details").textContent = extras.join("\n");
-    attached.textContent = "";
-    quizText = ["ArtBuro28 · Пример брифа клиента", service, get("quiz-copy").textContent, ...extras].join("\n");
-    saveQuiz.hidden = false;
-  });
-  saveQuiz.addEventListener("click", () => saveText(quizText, "artburo28-brif-klienta.txt"));
-
   const brief = get("purchase-brief");
   const choices = all('input[name="feature"]', brief);
   const addLinks = all("[data-add]");
@@ -675,7 +516,7 @@
   }));
   get("select-starter").addEventListener("click", () => {
     for (const choice of choices) {
-      if (["materials", "calculator", "quiz"].includes(choice.value)) choice.checked = true;
+      if (["materials", "calculator"].includes(choice.value)) choice.checked = true;
     }
     updateBrief();
   });

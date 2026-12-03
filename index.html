@@ -7,7 +7,7 @@
   <meta name="author" content="KeetsCode">
   <title>Дополнения к сайту ArtBuro28 | KeetsCode</title>
   <link rel="icon" href="assets/kids-code.png" type="image/png">
-  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="deck.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">К содержанию</a>
@@ -22,23 +22,20 @@
       <p class="hero-context">Предложение для ArtBuro28</p>
       <h1 id="main-title">От идеи интерьера до заявки на дизайн</h1>
       <div class="hero-bottom">
-        <p>Клиент выбирает отделку, прикидывает бюджет и прикладывает результат к заявке. Дизайнер заранее видит, что обсудить на первой консультации.</p>
+        <p>Клиент может подобрать отделку, прикинуть бюджет и посмотреть варианты планировки перед консультацией.</p>
         <a class="button primary" href="#materials">Попробовать подбор отделки</a>
       </div>
     </section>
     <nav class="feature-nav" id="development" aria-label="Каталог функций">
         <a href="#materials">Подбор отделки</a>
         <a href="#calculator">Расчёт бюджета</a>
-        <a href="#quiz">Бриф из квиза</a>
         <a href="#plan">Интерактивная планировка</a>
         <a href="#portfolio">Портфолио с фильтрами</a>
         <a href="#constructor">Расстановка мебели</a>
-        <a href="#crm">Передача заявок в CRM</a>
-        <a href="#cms">Редактор сайта</a>
     </nav>
     <section class="module" id="materials" aria-labelledby="materials-title">
       <header class="module-head">
-        <div><h2 id="materials-title">Подбор отделки</h2><p>Клиент примеряет сочетания стен, пола и фасадов на одном интерьере. Он может сохранить палитру или передать её дизайнеру вместе с заявкой.</p></div>
+        <div><h2 id="materials-title">Подбор отделки</h2><p>Клиент примеряет сочетания стен, пола и фасадов на одном интерьере. Палитру можно скачать и показать дизайнеру.</p></div>
         <a class="module-action" href="#brief" data-add="materials">Добавить в бриф</a>
       </header>
       <div class="workbench">
@@ -60,7 +57,6 @@
           <fieldset data-material="facade"><legend>Фасады</legend><div class="swatches"></div><p class="swatch-name"></p></fieldset>
           <div class="inline-actions">
             <button class="button" id="save-palette" type="button">Скачать PNG</button>
-            <a class="button" data-attach="palette" href="#quiz">В бриф клиента</a>
           </div>
         </div>
       </div>
@@ -85,30 +81,6 @@
           <p>Ориентир по бюджету</p>
           <output id="estimate-output" for="area-range rate-input" aria-live="polite"></output>
           <p id="estimate-expression">Введите ставку для расчёта.</p><p class="fine-print">Демонстрационные ставки. Реальная смета рассчитывается по проекту.</p>
-          <a class="button" data-attach="estimate" href="#quiz">В бриф клиента</a>
-        </div>
-      </div>
-    </section>
-        <section class="module" id="quiz" aria-labelledby="quiz-title">
-      <header class="module-head">
-        <div><h2 id="quiz-title">Бриф из квиза</h2><p>В текущий квиз ArtBuro28 можно добавить итоговый бриф. К ответам прикладываются понравившаяся отделка и ориентир по бюджету, если клиент их выбрал.</p></div>
-        <a class="module-action" href="#brief" data-add="quiz">Добавить в бриф</a>
-      </header>
-      <div class="editor-grid">
-        <form class="editor-form" id="project-quiz">
-          <label for="quiz-service">Что планируете?</label>
-          <select id="quiz-service" required><option value="" selected disabled>Выберите услугу</option><option>Дизайн-проект</option><option>Ремонт под ключ</option><option>Дизайн и ремонт</option></select>
-          <label for="quiz-space">Какой объект?</label>
-          <select id="quiz-space" required><option value="" selected disabled>Выберите объект</option><option>Квартира</option><option>Дом</option><option>Коммерческое помещение</option></select>
-          <label for="quiz-time">Когда хотите начать?</label>
-          <select id="quiz-time" required><option value="" selected disabled>Выберите срок</option><option>В ближайший месяц</option><option>Через 1–3 месяца</option><option>Пока собираю варианты</option></select>
-          <label class="check-line"><input type="checkbox" id="quiz-attach" checked> Приложить палитру и расчёт, если я их настроил</label>
-          <button class="button primary" type="submit">Сформировать бриф клиента</button>
-        </form>
-        <div class="editor-preview quiz-preview" id="quiz-result" aria-live="polite">
-          <p>Пример брифа клиента</p>
-          <div><h3 id="quiz-result-title">Ваши ответы появятся здесь</h3><p id="quiz-copy">Заполните три поля, чтобы посмотреть результат.</p><p id="quiz-details"></p><p id="quiz-attached" class="fine-print"></p></div>
-          <button class="button" id="save-quiz" type="button" hidden>Скачать бриф клиента</button>
         </div>
       </div>
     </section>
@@ -191,60 +163,13 @@
         </div>
       </div>
     </section>
-        <section class="module" id="crm" aria-labelledby="crm-title">
-      <header class="module-head">
-        <div><h2 id="crm-title">Передача заявок в CRM</h2><p>В карточку попадают услуга, площадь и пожелания. Менеджер видит контекст до первого звонка.</p></div>
-        <a class="module-action" href="#brief" data-add="crm">Добавить в бриф</a>
-      </header>
-      <div class="crm-workspace">
-        <ol class="crm-pipeline" id="crm-pipeline">
-          <li><span class="crm-number">01</span><h3>Сайт</h3><p>Посетитель выбирает услугу.</p></li>
-          <li><span class="crm-number">02</span><h3>Карточка заявки</h3><p>CRM создаёт карточку с выбранной услугой.</p></li>
-          <li><span class="crm-number">03</span><h3>Ответственный</h3><p>Менеджер получает заявку.</p></li>
-        </ol>
-        <div class="crm-actions">
-          <label for="crm-service">Услуга в тестовой заявке</label>
-          <select id="crm-service"><option>Дизайн-проект</option><option>Ремонт под ключ</option><option>Дизайн и ремонт</option></select>
-          <button class="solid" type="button" id="crm-run">Запустить тестовую заявку</button>
-        </div>
-        <p class="fine-print">Тестовый сценарий. При внедрении настроим передачу в CRM ArtBuro28.</p>
-        <output id="crm-status" aria-live="polite"></output>
-      </div>
-    </section>
-        <section class="module" id="cms" aria-labelledby="cms-title">
-      <header class="module-head">
-        <div><h2 id="cms-title">Редактор сайта</h2><p>Команда студии может обновлять тексты услуг и карточек проектов. В демо попробуйте отредактировать заголовок и сохранить черновик.</p></div>
-        <a class="module-action" href="#brief" data-add="cms">Добавить в бриф</a>
-      </header>
-      <div class="editor-grid">
-        <form class="editor-form" id="editor-form">
-          <label for="editor-title">Заголовок</label>
-          <input id="editor-title" value="Интерьеры на заказ" maxlength="48" required>
-          <label for="editor-description">Описание</label>
-          <textarea id="editor-description" rows="2" maxlength="100" required>Дизайн квартир и домов.</textarea>
-          <p class="fine-print">Изменения видны сразу. Кнопка сохранит черновик в этом браузере.</p>
-          <div class="editor-actions">
-            <button class="solid" type="submit">Сохранить черновик</button>
-            <button class="text-button" type="reset">Сбросить</button>
-          </div>
-          <output id="editor-status" aria-live="polite"></output>
-        </form>
-        <div class="editor-preview">
-          <p>Предпросмотр страницы</p>
-          <div>
-            <h3 id="preview-title">Интерьеры на заказ</h3>
-            <p id="preview-description">Дизайн квартир и домов.</p>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="brief" id="brief" aria-labelledby="brief-title">
       <div>
         <h2 id="brief-title" tabindex="-1">Что добавим на ваш сайт?</h2>
         <p>Отметьте понравившиеся дополнения и скачайте список, чтобы обсудить внедрение и смету.</p>
       </div>
       <form id="purchase-brief">
-        <button class="button package-button" id="select-starter" type="button">Выбрать палитру, расчёт и бриф из квиза</button>
+        <button class="button package-button" id="select-starter" type="button">Выбрать палитру и расчёт</button>
         <fieldset>
           <legend>Функции для внедрения</legend>
           <div class="brief-options">
@@ -253,13 +178,10 @@
             <label><input type="checkbox" name="feature" value="constructor"><span>Расстановка мебели</span></label>
             <label><input type="checkbox" name="feature" value="calculator"><span>Расчёт бюджета</span></label>
             <label><input type="checkbox" name="feature" value="portfolio"><span>Портфолио с фильтрами</span></label>
-            <label><input type="checkbox" name="feature" value="cms"><span>Редактор сайта</span></label>
-            <label><input type="checkbox" name="feature" value="crm"><span>Передача заявок в CRM</span></label>
-            <label><input type="checkbox" name="feature" value="quiz"><span>Бриф из квиза</span></label>
           </div>
         </fieldset>
         <label class="block-label" for="brief-notes">Что важно учесть?</label>
-        <textarea id="brief-notes" maxlength="800" rows="3" placeholder="Например, передавать в CRM выбранные материалы и бюджет"></textarea>
+        <textarea id="brief-notes" maxlength="800" rows="3" placeholder="Например, использовать наши ставки в расчёте бюджета"></textarea>
         <div class="brief-actions">
           <button class="button primary" type="submit">Скачать бриф на внедрение</button>
           <button class="button" type="button" id="copy-brief">Скопировать текст</button>
@@ -270,6 +192,6 @@
     </section>
   </main>
   <footer class="shell site-footer"><a href="#main">KeetsCode</a><a href="#development">К списку функций</a></footer>
-  <script src="prototypes.js"></script>
+  <script src="prototypes.js?v=2"></script>
 </body>
 </html>
